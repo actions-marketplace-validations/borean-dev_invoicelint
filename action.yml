@@ -1,0 +1,39 @@
+name: InvoiceLint
+branding:
+  icon: file-text
+  color: blue
+description: Check UBL 2.1 invoices and credit notes against EN 16931 and Peppol rules
+inputs:
+  path:
+    description: XML file or directory to search recursively
+    default: fixtures
+    required: false
+runs:
+  using: composite
+  steps:
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: 1.3.13
+    - name: Install pinned parser
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: bun install --frozen-lockfile --production --ignore-scripts
+    - name: Check documents
+      shell: bash
+      env:
+        FIXTURES: ${{ inputs.path }}
+      run: |
+        set -euo pipefail
+        target=$(realpath -- "$FIXTURES")
+        list=$(mktemp)
+        trap 'rm -f "$list"' EXIT
+        find "$target" -type f -iname '*.xml' -print0 > "$list"
+        test -s "$list" || { echo 'No XML fixtures found' >&2; exit 2; }
+        status=0
+        marker=$(bun -e 'console.log(crypto.randomUUID())')
+        echo "::stop-commands::$marker"
+        while IFS= read -r -d '' file; do
+          bun "$GITHUB_ACTION_PATH/src/cli.ts" validate "$file" || status=1
+        done < "$list"
+        echo "::$marker::"
+        exit "$status"
