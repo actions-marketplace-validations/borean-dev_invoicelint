@@ -1,4 +1,5 @@
-name: InvoiceLint
+name: InvoiceLint UBL & Peppol Validator
+author: Borea
 branding:
   icon: file-text
   color: blue
