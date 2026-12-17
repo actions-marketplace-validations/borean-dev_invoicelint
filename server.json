@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.borean-dev/invoicelint",
+  "title": "InvoiceLint",
+  "description": "Validate UBL 2.1 invoices and credit notes against 70 EN 16931 & Peppol BIS 3.0 rules.",
+  "websiteUrl": "https://invoicelint.borean.dev",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/borean-dev/invoicelint",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/borean-dev/invoicelint:1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

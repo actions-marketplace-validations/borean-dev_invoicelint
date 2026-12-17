@@ -41,6 +41,19 @@ chmod +x invoicelint-linux-x64
 ```
 Exposes `validate_ubl_invoice`, `explain_rule`, and `list_rules` over stdio JSON-RPC.
 
+
+### MCP Server via Official OCI Image (Docker / GHCR)
+```json
+{
+  "mcpServers": {
+    "invoicelint": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "ghcr.io/borean-dev/invoicelint:1.0.0"]
+    }
+  }
+}
+```
+
 ## Hosted Validation API
 Need high-volume API validation (5,000 to 250,000+ invoices/month) or a self-hosted license? Visit **https://invoicelint.borean.dev** or contact `support@borean.dev`.
 
