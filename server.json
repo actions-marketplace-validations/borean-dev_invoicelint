@@ -11,8 +11,9 @@
   },
   "packages": [
     {
-      "registryType": "oci",
-      "identifier": "ghcr.io/borean-dev/invoicelint:1.0.0",
+      "registryType": "mcpb",
+      "identifier": "https://github.com/borean-dev/invoicelint/releases/download/v1.0.0/invoicelint-1.0.0.mcpb",
+      "fileSha256": "33204a22d426c3cb5f637b04194fe3aded38bf9a99f1c4d7a4d7de1ec80d50ce",
       "transport": {
         "type": "stdio"
       }
