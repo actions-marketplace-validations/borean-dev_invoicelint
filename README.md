@@ -57,5 +57,11 @@ Exposes `validate_ubl_invoice`, `explain_rule`, and `list_rules` over stdio JSON
 ## Hosted Validation API
 Need high-volume API validation (5,000 to 250,000+ invoices/month) or a self-hosted license? Visit **https://invoicelint.borean.dev** or contact `support@borean.dev`.
 
+### Glama MCP Directory
+
+[![InvoiceLint MCP server](https://glama.ai/mcp/servers/borean-dev/invoicelint/badges/score.svg)](https://glama.ai/mcp/servers/borean-dev/invoicelint)
+
+View [InvoiceLint on Glama](https://glama.ai/mcp/servers/borean-dev/invoicelint) to browse available tools, check its quality score, or test the server online with [MCP Inspector](https://glama.ai/mcp/inspector).
+
 ## License
 MIT — Copyright (c) 2026 [Borea](https://borean.dev).
